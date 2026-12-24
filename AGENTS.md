@@ -1,0 +1,2 @@
+# Mechanical engineering work
+When a prompt concerns mechanical CAD, parts, assemblies, kinematics, manufacturing or engineering review, read mekrin-mechanical-engineering/SKILL.md and applicable references. Classify scope; execute available checks; fix actual defects; preserve evidence with model revisions. Never declare a concept manufactured, feasible or certified without verified evidence. Use exact CAD when available and disclose missing tool capabilities.
