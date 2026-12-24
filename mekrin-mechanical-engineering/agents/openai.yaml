@@ -1,0 +1,4 @@
+interface:
+  display_name: "MEKRIN Mechanical Engineering"
+  short_description: "Adaptive CAD design and engineering validation"
+  default_prompt: "Use $mekrin-mechanical-engineering to design, verify and revise this mechanical part or assembly."
