@@ -1,8 +1,40 @@
-# MEKRIN Mechanical Engineering Skill v2.0
+# MEKRIN Mechanical Engineering v3.0
 
-A portable CAD and mechanical engineering review workflow for real-world parts, multi-body designs, fixed assemblies, mechanisms, manufacturing and revisions. It supplements the model's own capabilities and available CAD tools; it is not a CAD kernel, trained model, FEA solver, supplier database or certification authority.
+**Latest release — v3.0 (2027-01-01).** All eight roadmap areas have a bounded
+executable implementation in the consolidated release.
 
-## What's new
+| Download | Purpose |
+|---|---|
+| [MEKRIN_Engineering_v3.zip](MEKRIN_Engineering_v3.zip) | Complete editable v3 source tree, requirements, examples, tests, demo STEP/PDF/DXF and reports |
+| [MEKRIN_Claude_Skill_v3.zip](MEKRIN_Claude_Skill_v3.zip) | Claude/Agent Skills upload package |
+| [MEKRIN_Mechanical_Engineering_Skill_v3.py](MEKRIN_Mechanical_Engineering_Skill_v3.py) | Self-contained offline installer with embedded plain-text v3 sources |
+| [MEKRIN_V3_RELEASE.md](MEKRIN_V3_RELEASE.md) | Feature matrix, tested scope and limitations |
+
+The v3 source is packaged as a versioned archive and embedded portable Python
+installer. Extract it into a new directory, or run:
+
+```bash
+python MEKRIN_Mechanical_Engineering_Skill_v3.py --output MEKRIN-Engineering-v3 --claude-zip
+python MEKRIN_Mechanical_Engineering_Skill_v3.py --self-test
+python MEKRIN_Mechanical_Engineering_Skill_v3.py --self-test --with-cad
+```
+
+CAD mode requires the optional dependencies in the generated v3 directory.
+The repository's original unversioned skill folder, requirements file,
+standalone skill and v2 benchmark remain available as the historical v2 source.
+The paired v2 Claude benchmark is [here](benchmarks/CLAUDE_LIVE_RESULTS.md).
+The new local v3 regression suite passed all 18 tests, plus v2 regressions;
+a new live comparison against AI providers has not been performed.
+No full native CAD/CAE solver, complete verified supplier database, certified
+engineering or manufacturing approval, or general model superiority is claimed.
+
+No licence has been assigned.
+
+---
+
+## Previous v2 release documentation
+
+## V2 capabilities
 - Adaptive part/assembly/interface/motion/drawing and stage applicability: exclude only irrelevant tests. Plan concrete next actions, execute applicable checks, repair source and rerun.
 - Claude 3D Builds/native CAD capability routing, local B-rep and live CAD integration, text-only fallback with honest blockers.
 - Independent functional intent checking from reopened STEP: bounding dimensions, absolute datum limits, body count, volume, analytic cylinder diameter/axis/span and material/void point probes.
