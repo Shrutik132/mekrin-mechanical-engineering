@@ -13,7 +13,7 @@ Extract the full archive to access the complete v4 source, executable scripts an
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-cad.txt
-.venv\Scripts\python.exe mekrin-mechanical-engineering/scripts/project_engine.py demo --out demo-v4
+.venv\Scripts\python.exe mekrin-mechanical-engineering/scripts/project_engine.py demo --out demo-v4-new
 .venv\Scripts\python.exe mekrin-mechanical-engineering/scripts/test_engine_v4.py --cad
 ```
 
