@@ -1,3 +1,13 @@
+# MEKRIN Mechanical Engineering
+
+## New: MEKRIN Studio v5 — independent mechanical CAD workspace
+
+[Download MEKRIN Studio v5](MEKRIN_Studio_v5.zip) · [Installation, capabilities and limitations](MEKRIN_STUDIO_V5.md)
+
+Extract the ZIP, double-click `SETUP_MEKRIN.bat` on Windows (Python 3.12 required), then launch with `START_MEKRIN.bat`. Edit dimensions and build real STEP models with review PDF/DXF drawings, BOM and nominal cut lists. Includes bolted and riveted joints, rivet nuts, double fillet welds, RHS frames and mounting plates. Optional AI provider planning requires separate API access; no API key is needed for manual templates. The previous v4.1 skill and full engine remain available and unchanged. Review only, not authorized for manufacture.
+
+---
+
 # MEKRIN Mechanical Engineering — Universal v4.1
 
 **Install MEKRIN in an AI with one file.** No local LLM, AI API key, SolidWorks, or manual project setup for loading the instructions.
