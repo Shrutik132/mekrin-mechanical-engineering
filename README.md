@@ -1,40 +1,43 @@
-# MEKRIN Mechanical Engineering v3.0
+# MEKRIN Mechanical Engineering — v4.0
 
-**Latest release — v3.0 (2027-01-01).** All eight roadmap areas have a bounded
-executable implementation in the consolidated release.
+**AI-independent, evidence-first mechanical CAD development kit.** Latest development release: v4.0.0. V4 retains the prior evidence checks and adds advanced B-rep features, datum-constrained assembly placement, linear 3D tetrahedral elastic/thermal/modal solvers, assembly/exploded review drawings, measured manufacturing limits, catalogue merging, weighted candidate studies and a dependency-aware workflow with verified report history. These are bounded tools; not all industrial CAD/CAE functionality or manufacturing authorization.
 
-| Download | Purpose |
-|---|---|
-| [MEKRIN_Engineering_v3.zip](MEKRIN_Engineering_v3.zip) | Complete editable v3 source tree, requirements, examples, tests, demo STEP/PDF/DXF and reports |
-| [MEKRIN_Claude_Skill_v3.zip](MEKRIN_Claude_Skill_v3.zip) | Claude/Agent Skills upload package |
-| [MEKRIN_Mechanical_Engineering_Skill_v3.py](MEKRIN_Mechanical_Engineering_Skill_v3.py) | Self-contained offline installer with embedded plain-text v3 sources |
-| [MEKRIN_V3_RELEASE.md](MEKRIN_V3_RELEASE.md) | Feature matrix, tested scope and limitations |
+- [V4 full source archive](MEKRIN_Engineering_v4.zip) (GitHub release repository)
+- [Claude / Agent Skills ZIP](MEKRIN_Claude_Skill_v4.zip)
+- [Portable Python source installer](MEKRIN_Mechanical_Engineering_Skill_v4.py)
 
-The v3 source is packaged as a versioned archive and embedded portable Python
-installer. Extract it into a new directory, or run:
+Extract the full archive to access the complete v4 source, executable scripts and tests. In the release repository the unversioned historical files may remain for compatibility; use the v4 archive/installer rather than the older root skill. In the extracted source see `mekrin-mechanical-engineering/references/engineering-engine-v4.md`.
 
-```bash
-python MEKRIN_Mechanical_Engineering_Skill_v3.py --output MEKRIN-Engineering-v3 --claude-zip
-python MEKRIN_Mechanical_Engineering_Skill_v3.py --self-test
-python MEKRIN_Mechanical_Engineering_Skill_v3.py --self-test --with-cad
+## Quick start (Windows PowerShell)
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-cad.txt
+.venv\Scripts\python.exe mekrin-mechanical-engineering/scripts/project_engine.py demo --out demo-v4
+.venv\Scripts\python.exe mekrin-mechanical-engineering/scripts/test_engine_v4.py --cad
 ```
 
-CAD mode requires the optional dependencies in the generated v3 directory.
-The repository's original unversioned skill folder, requirements file,
-standalone skill and v2 benchmark remain available as the historical v2 source.
-The paired v2 Claude benchmark is [here](benchmarks/CLAUDE_LIVE_RESULTS.md).
-The new local v3 regression suite passed all 18 tests, plus v2 regressions;
-a new live comparison against AI providers has not been performed.
-No full native CAD/CAE solver, complete verified supplier database, certified
-engineering or manufacturing approval, or general model superiority is claimed.
+If Python 3.12 launcher is unavailable, install Python 3.12 or use an existing verified compatible Python executable. No SolidWorks or local LLM is needed for supported deterministic recipes. For natural-language work, upload the skill ZIP to your AI's compatible skill interface or provide its folder and instructions; actual CAD/FEA needs the runtime. Use the resulting STEP/PDF/DXF/BOM and reports, not a claim alone. If the AI cannot execute CAD, generate exact inputs and execute locally.
 
-No licence has been assigned.
+**Prompt:** "Use MEKRIN v4. Freeze requirements and independent intent, design the parts and assembly with verified interfaces, execute the applicable CAD, numerical, process, motion and release checks, generate STEP, PDF/DXF and BOM. Show blocked gates and arrange revisions; do not claim manufacturing approval."
 
----
+## Compatibility and previous workflow
 
-## Previous v2 release documentation
 
-## V2 capabilities
+The earlier v2/v3 workflow remains supported. MEKRIN calls a CAD kernel and now includes a bounded FE solver; it is not a trained model, comprehensive supplier database or certification authority.
+
+## Prior v3 consolidated roadmap
+
+V3.0 adds executable knowledge checks, source-checked component/material records, deterministic recipe CAD, worst-case tolerance stacks, tree kinematics and sampled nominal clearance with limited continuous separation bounds, process-rule screening, PDF/DXF review drawings, counted assembly BOM, limited 1D beam finite elements, and bounded automatic rectangular sizing/rebuild/readback. See [the v3 executable reference](mekrin-mechanical-engineering/references/engineering-engine-v3.md), [examples](mekrin-mechanical-engineering/examples) and regression suite.
+
+V3 implemented a bounded first capability in each roadmap area, not a complete commercial CAD/CAE system. It includes a small, source-linked starter catalogue but not a comprehensive verified supplier library, a universal closed-loop mate solver, arbitrary-geometry 3D FEA, complete manufacturing drawings or unlimited automatic design repair. Actual source evidence, current engineering standards and specialist tools remain required. Use the exact output and gate statuses. No comparative accuracy increase is asserted without new paired live testing.
+
+```bash
+python mekrin-mechanical-engineering/scripts/test_engine_v3.py
+python mekrin-mechanical-engineering/scripts/test_engine_v3.py --cad
+```
+
+## What's retained from v2
 - Adaptive part/assembly/interface/motion/drawing and stage applicability: exclude only irrelevant tests. Plan concrete next actions, execute applicable checks, repair source and rerun.
 - Claude 3D Builds/native CAD capability routing, local B-rep and live CAD integration, text-only fallback with honest blockers.
 - Independent functional intent checking from reopened STEP: bounding dimensions, absolute datum limits, body count, volume, analytic cylinder diameter/axis/span and material/void point probes.
@@ -79,6 +82,6 @@ See references/cad-execution.md for the intent format. For a single part use --k
 
 ## Verification and limits
 
-The bundled regression tests cover clean/colliding/floating assembly fixtures, wrong occurrence count, correct/wrong cylinder size and placement, point probes, unit mistakes, adaptive scope, and stale/tampered evidence. CI is prepared to run on GitHub, but a successful GitHub CI run is not asserted until observed. The tests do not prove that all AI-generated designs are feasible, or that Claude Opus/Sonnet, Gemini or ChatGPT will generate equal results. No benchmark against a vendor's latest model is claimed. Independent engineering review and applicable standards, testing and approvals remain necessary for real manufactured products, especially safety-critical systems.
+The bundled regression tests also cover clean/colliding/floating assembly fixtures, wrong occurrence count, correct/wrong cylinder size and placement, point probes, unit mistakes, adaptive scope, and stale/tampered evidence. CI is prepared to run on GitHub, but a successful GitHub CI run is not asserted until observed. The tests do not prove that all AI-generated designs are feasible, or that Claude Opus/Sonnet, Gemini or ChatGPT will generate equal results. No benchmark against a vendor's latest model is claimed. Independent engineering review and applicable standards, testing and approvals remain necessary for real manufactured products, especially safety-critical systems.
 
 This repository contains only the reusable workflow, code and synthetic test logic; no private customer models, CAD files, account IDs, tokens or personal source data. Review all sources before publication. Select an appropriate public licence before permitting reuse; no licence is assigned by default.
